@@ -167,10 +167,34 @@ footer{padding:20px max(5vw,16px);font-size:14px;color:var(--soft);border-top:1p
 .about{margin-top:12px;max-width:44em;font-size:17px}
 .intro .links{justify-content:flex-start;margin-top:22px}
 @media(max-width:700px){.intro{grid-template-columns:minmax(0,1fr)}.me{width:150px}}
+.path{display:grid;gap:0;border-left:3px solid var(--edge);margin-left:8px}
+.step{position:relative;padding:4px 0 26px 28px;max-width:62em}
+.step::before{content:"";position:absolute;left:-10px;top:8px;width:17px;height:17px;border-radius:50%;background:var(--bg);border:3px solid var(--line)}
+.step.now::before{background:var(--red);border-color:var(--red)}
+.step time{font:600 15px "Barlow Semi Condensed",sans-serif;color:var(--red)}
+.step h3{margin:4px 0 2px}
+.step .org{color:var(--soft);font-weight:500;margin-bottom:6px}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:16px}
+.ccard{display:flex;flex-direction:column;text-align:left;padding:0;border:1.5px solid var(--edge);background:var(--panel);color:var(--ink);font:inherit;cursor:pointer;border-radius:4px;overflow:hidden}
+.ccard:hover{border-color:var(--red)}
+.ccard:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.ccard>img{display:block;width:100%;aspect-ratio:1.42;object-fit:cover;border-bottom:1px solid var(--edge)}
+.cbody{display:flex;gap:12px;align-items:flex-start;padding:14px}
+.cbody svg{width:34px;height:34px;flex:none}
+.cbody b{display:block;font-family:"Barlow Semi Condensed",sans-serif;font-size:19px;line-height:1.1}
+.ct{display:block;font-size:14px;margin-top:2px}
+.cbody small{display:block;color:var(--soft);font-size:13px;margin-top:4px}
+.modal{position:fixed;inset:0;z-index:20;background:rgba(10,12,15,.72);display:grid;place-items:center;padding:16px}
+.modal[hidden]{display:none}
+.mbox{background:var(--panel);color:var(--ink);max-width:min(960px,100%);max-height:100%;overflow:auto;border-radius:6px;padding:14px}
+.mhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}
+.mhead button{min-width:44px;min-height:44px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);font-size:18px;border-radius:4px;cursor:pointer}
+.mbox img{display:block;width:100%;height:auto;border:1px solid var(--edge)}
+#mmeta{margin-top:8px;font-size:14px;color:var(--soft)}
 </style>
 </head>
 <body>
-<nav><div class="wrap"><b>Yasmine Mzid</b><a href="#projets">Projets</a><a href="#experience">Expérience</a><a href="#competences">Compétences</a><a href="#contact">Contact</a></div></nav>
+<nav><div class="wrap"><b>Yasmine Mzid</b><a href="#parcours">Parcours</a><a href="#projets">Projets</a><a href="#experience">Expérience</a><a href="#certifications">Certifications</a><a href="#competences">Compétences</a><a href="#contact">Contact</a></div></nav>
 
 <header class="band hero"><div class="wrap">
   <div class="intro">
@@ -184,7 +208,17 @@ footer{padding:20px max(5vw,16px);font-size:14px;color:var(--soft);border-top:1p
   </div>
 </div></header>
 
-<section class="band" id="projets" style="padding-top:8px"><div class="wrap">
+<section class="band" id="parcours" style="padding-top:8px"><div class="wrap">
+  <h2>Parcours académique</h2>
+  <p class="lead">De la classe préparatoire au cycle ingénieur en conception et fabrication assistées par ordinateur.</p>
+  <div class="path">
+    <div class="step now"><time>2024 – 2027</time><h3>Cycle ingénieur en génie mécanique</h3><p class="org">École Nationale Supérieure d’Ingénieurs de Tunis (ENSIT)</p><p>Spécialité CFAO : conception mécanique, modélisation 3D, simulation numérique et fabrication assistée par ordinateur. Projet de fin d’études prévu en 2027.</p></div>
+    <div class="step"><time>2021 – 2024</time><h3>Cycle préparatoire Mathématiques-Physique</h3><p class="org">Institut Préparatoire aux Études d’Ingénieurs (IPEIS)</p><p>Formation intensive en mathématiques, physique et sciences de l’ingénieur pour préparer le concours d’entrée aux écoles d’ingénieurs.</p></div>
+    <div class="step"><time>2021</time><h3>Baccalauréat Sciences expérimentales</h3><p class="org">Tunisie</p><p>Obtention du baccalauréat, section Sciences expérimentales.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="projets"><div class="wrap">
   <h2>Projets</h2>
   <p class="lead">Conception, simulation et industrialisation : une sélection de projets académiques. D’autres modèles 3D sont publiés sur mon portfolio GrabCAD.</p>
   <div class="projects" id="projects"></div>
@@ -196,10 +230,16 @@ footer{padding:20px max(5vw,16px);font-size:14px;color:var(--soft);border-top:1p
   <div class="jobs" id="jobs"></div>
 </div></section>
 
-<section class="band" id="competences"><div class="wrap">
+<section class="band" id="certifications"><div class="wrap">
+  <h2>Certifications</h2>
+  <p class="lead">Six certifications officielles SOLIDWORKS délivrées par Dassault Systèmes, dont la CSWP, et une formation CATIA V5. Cliquez sur une carte pour voir le certificat.</p>
+  <div class="cgrid" id="certs"></div>
+</div></section>
+<div class="modal" id="modal" hidden><div class="mbox" role="dialog" aria-modal="true" aria-labelledby="mtitle"><div class="mhead"><b id="mtitle"></b><button type="button" id="mclose" aria-label="Fermer">✕</button></div><img id="mimg" alt=""><p id="mmeta"></p></div></div>
+
+<section class="band" id="competences" style="padding-top:8px"><div class="wrap">
   <div class="skills">
     <div><h2>Compétences</h2><p class="lead" style="margin-bottom:16px">Logiciels utilisés en projet et en stage.</p><div class="soft-list" id="soft"></div></div>
-    <div><h3 style="margin-bottom:12px">Certifications</h3><div class="certs" id="certs"></div></div>
     <div class="li"><div><h3 style="margin-bottom:10px">Langues</h3><div class="soft-list"><span>Arabe</span><span>Français</span><span>Anglais</span></div></div><div><h3 style="margin-bottom:10px">Centres d’intérêt</h3><div class="soft-list"><span>Marathons et courses à pied (depuis 2024)</span><span>Randonnée</span></div></div></div>
   </div>
 </div></section>
@@ -272,11 +312,20 @@ const jobs=[
 ];
 $('jobs').innerHTML=jobs.map(j=>`<div class="job"><h3>${j.t}</h3><div class="meta"><span>${j.r}</span><span>${j.w}</span></div><ul class="pts">${j.pts.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
 
-$('soft').innerHTML=['SolidWorks','CATIA V5','Siemens NX','TopSolid','AutoCAD','SolidCAM','CNC CAD','ANSYS','Wolfram Mathematica'].map(s=>`<span>${s}</span>`).join('');
+$('soft').innerHTML=['SolidWorks','CATIA V5','Siemens NX','TopSolid','AutoCAD','SolidCAM','cncKad','ANSYS','Wolfram Mathematica'].map(s=>`<span>${s}</span>`).join('');
 
 const badge='<svg viewBox="0 0 34 34"><circle cx="17" cy="14" r="11" fill="none" stroke="var(--red)" stroke-width="2"/><path d="M11 23l-3 9 5-2 4 3 0-8M23 23l3 9-5-2-4 3" fill="none" stroke="var(--red)" stroke-width="2" stroke-linejoin="round"/><path d="M12 14l3.5 3.5L22 11" fill="none" stroke="var(--ink)" stroke-width="2"/></svg>';
-const certs=[['CSWA','SolidWorks Associate'],['CSWP','SolidWorks Professional'],['Weldments','SolidWorks Professional'],['Surfacing','SolidWorks Professional'],['Simulation','SolidWorks Associate'],['Sheet Metal','SolidWorks'],['CATIA V5','Udemy, débutant à avancé']];
-$('certs').innerHTML=certs.map(([b,s])=>`<div class="cert">${badge}<div><b>${b}</b><small>${s}</small></div></div>`).join('');
+const certs=[
+ {b:'CSWA',t:'SOLIDWORKS Design Associate',o:'Dassault Systèmes',d:'30 juin 2025',id:'C-L2JTWHPURN',img:'cert-cswa.jpg'},
+ {b:'CSWP',t:'SOLIDWORKS Design Professional',o:'Dassault Systèmes',d:'19 juillet 2025',id:'C-GBKQWY85JF',img:'cert-cswp.jpg'},
+ {b:'Weldments',t:'SOLIDWORKS Weldments Professional',o:'Dassault Systèmes',d:'16 novembre 2025',id:'C-FCZ7RKN4W3',img:'cert-weldments.jpg'},
+ {b:'CATIA V5',t:'CATIA V5 from Beginner to Advanced Level',o:'Udemy · 3,5 h',d:'17 décembre 2025',id:'UC-dcbc7bbb',img:'cert-catia.jpg'},
+ {b:'Surfacing',t:'SOLIDWORKS Surfacing Professional',o:'Dassault Systèmes',d:'23 décembre 2025',id:'C-SVMBH53APD',img:'cert-surfacing.jpg'},
+ {b:'Simulation',t:'SOLIDWORKS Simulation Associate',o:'Dassault Systèmes',d:'23 décembre 2025',id:'C-3CJGD764XW',img:'cert-simulation.jpg'},
+ {b:'Sheet Metal',t:'SOLIDWORKS Sheet Metal Professional',o:'Dassault Systèmes',d:'4 avril 2026',id:'C-M4CDQNH72F',img:'cert-sheetmetal.jpg'}
+];
+$('certs').innerHTML=certs.map((c,i)=>`<button type="button" class="ccard" data-i="${i}"><img src="${c.img}" alt="" loading="lazy"><span class="cbody">${badge}<span><b>${c.b}</b><span class="ct">${c.t}</span><small>${c.o} · ${c.d}</small></span></span></button>`).join('');
+{const m=$('modal');let last=null;const open=i=>{const c=certs[i];last=document.activeElement;$('mtitle').textContent=c.t;$('mimg').src=c.img;$('mimg').alt='Certificat '+c.t;$('mmeta').textContent=c.o+' · '+c.d+' · ID '+c.id;m.hidden=false;$('mclose').focus()};const close=()=>{m.hidden=true;last&&last.focus()};document.querySelectorAll('.ccard').forEach(b=>b.addEventListener('click',()=>open(+b.dataset.i)));$('mclose').addEventListener('click',close);m.addEventListener('click',e=>{if(e.target===m)close()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!m.hidden)close()})}
 
 
 }
