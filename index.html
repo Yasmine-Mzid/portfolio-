@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yasmine Mzid Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday-professional: an engineering student's work, precise and calm
+   IDEA a drawing sheet from a CAD office: frame, title block, centre lines, dimensions
+   PICTURE a large dimensioned drawing of a gear shaft with its title block; each project gets its own line drawing
+   COLOUR drawing-paper white, graphite ink, one red for dimensions and highlights; night = graphite sheet, light ink
+   TYPE Barlow Semi Condensed (technical lettering) + Barlow
+   LAYOUT name and links across the top, drawing full width beneath; phone: name, drawing, links */
+:root{color-scheme:light dark;--bg:light-dark(#fbfbf9,#121519);--ink:light-dark(#16191d,#e8eaed);--soft:light-dark(#525a63,#a5adb6);--line:light-dark(#2b3138,#c9ced4);--red:light-dark(#c8102e,#ff6b78);--grid:light-dark(#e7eaed,#1d2228);--panel:light-dark(#ffffff,#181c21);--edge:light-dark(#d5d9de,#2c333b);--band:light-dark(#16191d,#0b0d10);--bandink:#eef0f2}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Semi Condensed",Barlow,sans-serif;line-height:1.05;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,6vw,64px);font-weight:700}
+h2{font-size:clamp(30px,3.6vw,42px);font-weight:700;margin-bottom:8px}
+h3{font-size:22px;font-weight:600}
+p{margin:0}
+a{color:inherit}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--edge)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:4px 20px;padding:12px max(5vw,16px)}
+nav b{font-family:"Barlow Semi Condensed",sans-serif;font-size:20px;margin-right:auto}
+nav a{text-decoration:none;color:var(--soft);font-weight:500;padding:8px 2px}
+nav a:hover,nav a:focus-visible{color:var(--red)}
+.top{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px 40px;align-items:end;margin-bottom:0}
+.role{font-size:20px;color:var(--soft);margin-top:12px;max-width:34em}
+.links{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 16px;border:1.5px solid var(--line);border-radius:4px;text-decoration:none;font-weight:600;background:var(--panel)}
+.btn.main{background:var(--red);border-color:var(--red);color:#fff}
+.btn:hover{border-color:var(--red)}
+.btn:focus-visible,nav a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.btn svg{width:18px;height:18px}
+.sheet{position:relative;background:var(--panel);border:2px solid var(--line);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;background-color:var(--panel)}
+.sheet svg{display:block;width:100%;height:auto}
+.hero .sheet svg{aspect-ratio:800/430}
+.ink{fill:none;stroke:var(--line);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.thin{fill:none;stroke:var(--line);stroke-width:1}
+.axis{fill:none;stroke:var(--red);stroke-width:1;stroke-dasharray:14 4 2 4}
+.dim{fill:none;stroke:var(--red);stroke-width:1}
+.hatch{fill:url(#hatch)}
+svg text{font-family:"Barlow Semi Condensed",sans-serif;fill:var(--ink);font-size:14px}
+svg text.r{fill:var(--red)}
+.draw{stroke-dasharray:var(--len,1200);stroke-dashoffset:0;animation:draw 1.8s ease-out both}
+@keyframes draw{from{stroke-dashoffset:var(--len,1200)}to{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){.draw{animation:none}html{scroll-behavior:auto}}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:0;border:2px solid var(--line);border-top:0;background:var(--panel)}
+.facts div{padding:12px 16px;border-right:1px solid var(--edge)}
+.facts div:last-child{border-right:0}
+.facts span{display:block;font-size:13px;color:var(--soft)}
+.facts strong{font-family:"Barlow Semi Condensed",sans-serif;font-size:20px;font-weight:600}
+.lead{color:var(--soft);font-size:17px;max-width:42em;margin-bottom:28px}
+.projects{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:20px}
+.card{display:flex;flex-direction:column;border:1.5px solid var(--line);background:var(--panel)}
+.card .sheet{border:0;border-bottom:1.5px solid var(--line)}
+.card .sheet svg{aspect-ratio:200/110}
+.card .body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.ref{font-family:"Barlow Semi Condensed",sans-serif;font-size:14px;color:var(--red);font-weight:600}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
+.tags span{font-size:13px;padding:3px 9px;border:1px solid var(--edge);border-radius:3px;color:var(--soft);white-space:nowrap}
+.dark{background:var(--band);color:var(--bandink)}
+.dark .lead,.dark .meta{color:#b7bec6}
+.dark .job{border-color:#3a424b}
+.dark .btn:not(.main){background:transparent;border-color:#8a939c;color:var(--bandink)}
+.feat{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}
+.feat .photo{background:#eef0f2;border-right:1.5px solid var(--line);display:flex;align-items:center;justify-content:center;padding:16px}
+.feat .photo img{max-width:100%;max-height:420px;display:block}
+.feat .body{justify-content:center;padding:28px}
+.feat h3{font-size:28px}
+.feat .tags{margin-top:8px}
+.more{grid-column:1/-1}
+.more{flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.more>div{flex:1 1 320px}
+@media(max-width:700px){.feat{grid-template-columns:minmax(0,1fr)}.feat .photo{border-right:0;border-bottom:1.5px solid var(--line)}.feat .photo img{max-height:320px}}
+.more{display:flex;flex-direction:column;justify-content:center;gap:14px;padding:28px;border:1.5px dashed var(--line);background:var(--panel)}
+.jobs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.job{border-top:3px solid var(--red);padding-top:16px}
+.job .meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;margin:6px 0 12px;color:var(--soft)}
+.meta span{white-space:nowrap}
+ul.pts{margin:0;padding-left:20px}
+ul.pts li{margin-bottom:6px}
+ul.pts li::marker{color:var(--red)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
+.skills{display:grid;gap:22px}
+.soft-list{display:flex;flex-wrap:wrap;gap:8px}
+.soft-list span{padding:8px 14px;border:1.5px solid var(--line);border-radius:4px;font-weight:600;background:var(--panel)}
+.certs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:10px}
+.cert{display:flex;gap:12px;align-items:center;padding:12px 14px;border:1px solid var(--edge);background:var(--panel)}
+.cert svg{width:34px;height:34px;flex:none}
+.cert b{display:block;font-family:"Barlow Semi Condensed",sans-serif;font-size:18px;line-height:1.1}
+.cert small{color:var(--soft);font-size:13px}
+.events{display:grid;gap:0;border-top:1px solid var(--edge)}
+.ev{display:grid;grid-template-columns:5.5em minmax(0,1fr) auto;gap:12px;padding:10px 0;border-bottom:1px solid var(--edge);align-items:baseline}
+.ev time{font-weight:600;color:var(--red);white-space:nowrap}
+.ev em{font-style:normal;color:var(--soft);font-size:14px;white-space:nowrap}
+.assoc{display:grid;gap:18px}
+.assoc h3{font-size:20px}
+.contact{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px 48px;align-items:start}
+.clist{display:grid;gap:12px}
+.clist div{display:grid;grid-template-columns:7em minmax(0,1fr);gap:12px;padding-bottom:12px;border-bottom:1px solid #3a424b}
+.clist span{color:#b7bec6}
+.clist a,.clist strong{overflow-wrap:anywhere;font-weight:600}
+footer{padding:20px max(5vw,16px);font-size:14px;color:var(--soft);border-top:1px solid var(--edge)}
+@media(max-width:860px){.top{grid-template-columns:minmax(0,1fr)}.links{justify-content:flex-start}.jobs,.two,.contact{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){nav a{font-size:15px}.hero .top{margin-bottom:20px}.hero .links{order:3}.ev{grid-template-columns:4.5em minmax(0,1fr)}.ev em{grid-column:2}.facts div{border-right:0;border-bottom:1px solid var(--edge)}}
+.projects .more{flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px}
+.projects .more .btn{align-self:center!important}
+.projects .more>div{display:grid;gap:8px}
+.gal{grid-column:1/-1;border-top:1.5px solid var(--line);padding:20px}
+.gal .tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.gal .tabs button{font:600 15px Barlow,sans-serif;min-height:44px;padding:8px 16px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);border-radius:4px;cursor:pointer}
+.gal .tabs button[aria-selected=true]{background:var(--red);border-color:var(--red);color:#fff}
+.gal .tabs button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.gal figure{margin:0;display:grid;justify-items:center;gap:8px}
+.gal img{max-width:100%;max-height:560px;border:1px solid var(--edge);display:block}
+.gal figcaption{font-size:14px;color:var(--soft);text-align:center}
+.feat .photo.dark3d{background:#3a3e6e}
+.feat .photo.white3d{background:#f4f5f7}
+.feat .photo.white3d img{max-height:380px;min-height:280px;object-fit:contain}
+.stats{display:flex;flex-wrap:wrap;gap:10px 28px;padding:6px 0}
+.stats div{display:grid}
+.stats strong{font-family:"Barlow Semi Condensed",sans-serif;font-size:30px;color:var(--red);line-height:1.1;white-space:nowrap}
+.stats span{font-size:14px;color:var(--soft)}
+.gal figcaption{max-width:60em}
+.ana{grid-column:1/-1;border-top:1.5px solid var(--line);padding:24px 20px;display:grid;gap:24px}
+.ana h3{font-size:24px}
+.ana h4{font:600 18px "Barlow Semi Condensed",sans-serif;margin:0 0 8px}
+.ana p{max-width:62em}
+.ana .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 36px}
+.eq{font:500 17px/1.6 "Barlow Semi Condensed",sans-serif;background:light-dark(#f4f5f7,#20252b);border-left:3px solid var(--red);padding:10px 14px;margin:8px 0;overflow-wrap:anywhere}
+.ana table{border-collapse:collapse;width:100%;font-size:15px}
+.ana th,.ana td{border-bottom:1px solid var(--edge);padding:8px 6px;text-align:left}
+.ana th{font-weight:600;color:var(--soft);font-size:14px}
+.big{display:flex;flex-wrap:wrap;gap:12px 32px}
+.big div{display:grid}
+.big strong{font:700 clamp(30px,4vw,42px)/1 "Barlow Semi Condensed",sans-serif;color:var(--red);white-space:nowrap}
+.big span{font-size:14px;color:var(--soft);max-width:16em}
+.surf{position:relative;min-height:300px;background:var(--panel);border:1px solid var(--edge)}
+.surf>svg{position:absolute;inset:0;width:100%;height:100%}
+.acc{display:grid;gap:10px}
+.acc .r{display:grid;grid-template-columns:11em minmax(0,1fr) 3.5em;gap:10px;align-items:center;font-size:15px}
+.acc .b{height:14px;background:var(--grid);border-radius:2px;overflow:hidden}
+.acc .b i{display:block;height:100%;background:var(--line)}
+.acc .r.win .b i{background:var(--red)}
+.acc .r b{text-align:right;font-variant-numeric:tabular-nums}
+.cons{margin:0;padding-left:20px}
+.cons li{margin-bottom:6px}
+.cons li::marker{color:var(--red)}
+@media(max-width:760px){.ana .row{grid-template-columns:minmax(0,1fr)}.acc .r{grid-template-columns:8.5em minmax(0,1fr) 3em}}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px 32px}
+.steps>div{border-top:2px solid var(--red);padding-top:12px}
+.gal.small figure{min-height:230px;align-content:center}
+.gal.small img{width:min(100%,680px);height:auto;max-height:none}
+.li{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px 40px}
+.intro{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px 48px;align-items:center}
+.me{width:clamp(160px,20vw,240px);aspect-ratio:1;object-fit:cover;border-radius:50%;border:4px solid var(--red);display:block}
+.about{margin-top:12px;max-width:44em;font-size:17px}
+.intro .links{justify-content:flex-start;margin-top:22px}
+@media(max-width:700px){.intro{grid-template-columns:minmax(0,1fr)}.me{width:150px}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>Yasmine Mzid</b><a href="#projets">Projets</a><a href="#experience">Expérience</a><a href="#competences">Compétences</a><a href="#contact">Contact</a></div></nav>
+
+<header class="band hero"><div class="wrap">
+  <div class="intro">
+    <img class="me" src="yasmine.jpg" alt="Photo de Yasmine Mzid">
+    <div>
+      <h1>Yasmine Mzid</h1>
+      <p class="role">Étudiante en 3ᵉ année du cycle ingénieur en génie mécanique, spécialité CFAO, à l’ENSIT.</p>
+      <p class="about">Compétences en conception mécanique, modélisation 3D et assemblage, avec une maîtrise de CATIA V5 et SolidWorks. À la recherche d’un PFE en bureau d’études ou bureau des méthodes.</p>
+      <div class="links" id="hero-links"></div>
+    </div>
+  </div>
+</div></header>
+
+<section class="band" id="projets" style="padding-top:8px"><div class="wrap">
+  <h2>Projets</h2>
+  <p class="lead">Conception, simulation et industrialisation : une sélection de projets académiques. D’autres modèles 3D sont publiés sur mon portfolio GrabCAD.</p>
+  <div class="projects" id="projects"></div>
+</div></section>
+
+<section class="band dark" id="experience"><div class="wrap">
+  <h2>Expérience industrielle</h2>
+  <p class="lead">Deux stages en entreprise, de la conception à la maintenance aéronautique.</p>
+  <div class="jobs" id="jobs"></div>
+</div></section>
+
+<section class="band" id="competences"><div class="wrap">
+  <div class="skills">
+    <div><h2>Compétences</h2><p class="lead" style="margin-bottom:16px">Logiciels utilisés en projet et en stage.</p><div class="soft-list" id="soft"></div></div>
+    <div><h3 style="margin-bottom:12px">Certifications</h3><div class="certs" id="certs"></div></div>
+    <div class="li"><div><h3 style="margin-bottom:10px">Langues</h3><div class="soft-list"><span>Arabe</span><span>Français</span><span>Anglais</span></div></div><div><h3 style="margin-bottom:10px">Centres d’intérêt</h3><div class="soft-list"><span>Marathons et courses à pied (depuis 2024)</span><span>Randonnée</span></div></div></div>
+  </div>
+</div></section>
+
+<section class="band dark" id="contact"><div class="wrap contact">
+  <div>
+    <h2>Travaillons ensemble</h2>
+    <p class="lead">Je recherche un stage de Projet de Fin d’Études en bureau d’études ou bureau des méthodes. N’hésitez pas à me contacter.</p>
+    <div class="links" id="contact-links" style="justify-content:flex-start"></div>
+  </div>
+  <div class="clist">
+    <div><span>E-mail</span><a href="mailto:yasmine.mzid@ensit.u-tunis.tn">yasmine.mzid@ensit.u-tunis.tn</a></div>
+    <div><span>Téléphone</span><strong>+216 26 456 220</strong></div>
+    <div><span>LinkedIn</span><a href="https://www.linkedin.com/in/yasmine-mzid-466aa2339">linkedin.com/in/yasmine-mzid-466aa2339</a></div>
+    <div><span>GrabCAD</span><a href="https://grabcad.com/yasmine.mzid-2">grabcad.com/yasmine.mzid-2</a></div>
+    <div><span>YouTube</span><a href="https://www.youtube.com/@EngiCAD-q4x">youtube.com/@EngiCAD-q4x</a></div>
+  </div>
+</div></section>
+<footer><div class="wrap">Yasmine Mzid · Élève ingénieure en génie mécanique, ENSIT</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const icon={
+  grab:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg>',
+  yt:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg>',
+  in:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg>',
+  doc:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M12 11v7M9 15l3 3 3-3"/></svg>',
+  mail:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>'
+};
+const links=[
+  {cls:'btn main',href:'https://grabcad.com/yasmine.mzid-2',ic:'grab',t:'Modèles GrabCAD'},
+  {cls:'btn',href:'https://www.youtube.com/@EngiCAD-q4x',ic:'yt',t:'Chaîne YouTube'},
+  {cls:'btn',href:'https://www.linkedin.com/in/yasmine-mzid-466aa2339',ic:'in',t:'LinkedIn'},
+  {cls:'btn',href:'CV_Yasmine_Mzid.pdf',ic:'doc',t:'Télécharger mon CV'}
+];
+const linkHtml=links.map(l=>`<a class="${l.cls}" href="${l.href}">${icon[l.ic]}${l.t}</a>`).join('');
+$('hero-links').innerHTML=linkHtml;
+$('contact-links').innerHTML=links.map(l=>`<a class="${l.cls}" href="${l.href}">${icon[l.ic]}${l.t}</a>`).join('');
+
+/* hatch pattern shared by drawings */
+const defs='<defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="var(--line)" stroke-width="1"/></pattern><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 10 5 0 9z" fill="var(--red)"/></marker></defs>';
+
+function gear(cx,cy,r,n,h){let p='';for(let i=0;i<n;i++){const a=i/n*Math.PI*2,s=Math.PI/n;const pts=[[r,a-s*.55],[r+h,a-s*.3],[r+h,a+s*.3],[r,a+s*.55]];p+=pts.map(([R,A],k)=>`${i||k?'L':'M'}${(cx+R*Math.cos(A)).toFixed(1)} ${(cy+R*Math.sin(A)).toFixed(1)}`).join('')}return p+'Z'}
+
+
+
+/* project drawings, viewBox 200x110 */
+const draws={
+press:`<rect x="40" y="14" width="120" height="12" class="ink"/><rect x="40" y="92" width="120" height="8" class="ink"/><line x1="56" y1="26" x2="56" y2="92" class="ink"/><line x1="144" y1="26" x2="144" y2="92" class="ink"/><rect x="88" y="26" width="24" height="22" class="ink"/><rect x="78" y="48" width="44" height="8" class="ink hatch"/><path d="M80 92 84 66h32l4 26z" class="ink"/><line x1="100" y1="8" x2="100" y2="104" class="axis"/>`,
+remote:`<rect x="62" y="10" width="76" height="92" rx="26" class="ink"/><circle cx="100" cy="36" r="11" class="ink"/><circle cx="100" cy="36" r="4" class="ink"/><g class="ink"><rect x="80" y="58" width="12" height="8" rx="3"/><rect x="108" y="58" width="12" height="8" rx="3"/><rect x="80" y="74" width="12" height="8" rx="3"/><rect x="108" y="74" width="12" height="8" rx="3"/></g><path d="M62 52 Q100 44 138 52" class="dim"/>`,
+shock:`<circle cx="30" cy="55" r="9" class="ink"/><circle cx="170" cy="55" r="9" class="ink"/><rect x="39" y="46" width="58" height="18" class="ink"/><line x1="97" y1="55" x2="161" y2="55" class="ink"/><path d="M${Array.from({length:13},(_,i)=>`${44+i*9} ${i%2?30:80}`).join(' L')}" class="ink" style="stroke:var(--red)"/><line x1="10" y1="55" x2="190" y2="55" class="axis"/>`,
+shaft:`<rect x="20" y="47" width="30" height="16" class="ink"/><rect x="50" y="42" width="36" height="26" class="ink"/><rect x="86" y="22" width="26" height="66" class="ink"/><rect x="112" y="42" width="40" height="26" class="ink"/><rect x="152" y="47" width="28" height="16" class="ink"/><rect x="92" y="50" width="14" height="5" class="ink hatch"/><line x1="10" y1="55" x2="190" y2="55" class="axis"/>`,
+bird:`<line x1="10" y1="96" x2="190" y2="96" class="thin"/><path d="M28 86 L118 70 L132 60 L138 62 L130 74 L150 72 L156 66 L160 68 L156 78 L120 84 L96 96 L88 96 L100 82 L34 92 Z" class="ink"/><g class="dim"><path d="M150 34 a14 14 0 0 1 14 14"/><path d="M146 24 a26 26 0 0 1 28 28"/><path d="M142 14 a38 38 0 0 1 42 42"/></g><path d="M60 30 q8 -8 14 0 q6 -8 14 0" class="ink"/><circle cx="148" cy="52" r="3" fill="var(--red)"/>`
+};
+const projects=[
+ {k:'press',img:'presse-argile.jpg',ref:'Projet CAO · SolidWorks',t:'Presse de façonnage d’argile',d:'Conception complète sous SolidWorks d’une machine qui augmente le rendement de fabrication des pots en argile. Un moteur entraîne, par poulies et courroie, un système bielle-manivelle qui transforme la rotation en mouvement alternatif du poinçon. Le poinçon, guidé par des colonnes, presse l’argile dans le moule pour former le pot.',tags:['SolidWorks','Conception mécanique','Assemblage','Liaisons pivot et glissière','Transmission'],galT:'Les sous-ensembles de la machine',gal:[['Bâti','pr-bati.jpg','Structure porteuse de la machine : elle supporte les différents mécanismes et assure la rigidité et la stabilité de l’ensemble pendant le fonctionnement.'],['Entraînement','pr-entrainement.jpg','Fournit l’énergie mécanique : moteur, transmission par poulies et courroie, réducteur, arbre de transmission et liaison avec le mécanisme bielle-manivelle.'],['Bielle-manivelle','pr-bielle.jpg','Transforme le mouvement de rotation de l’entraînement en mouvement de translation alternatif du poinçon et assure le cycle de façonnage. Il comprend un ressort, un palier et un support.'],['Guidage','pr-guidage.jpg','Vue en coupe : les colonnes et leurs bagues assurent le déplacement rectiligne du plateau et maintiennent l’alignement entre le poinçon et le moule.'],['Poinçon','pr-poincon.jpg','Vue en coupe du poinçon monté sur roulements : il exerce l’effort nécessaire sur l’argile pour lui donner la forme du pot.'],['Moule','pr-moule.jpg','Vue en coupe de la zone de façonnage : le moule (en rouge) reçoit l’argile, entre les colonnes de guidage.']]},
+ {k:'vba',img:'bm-assemblage.jpg',dark:1,ref:'Programmation CAO · VBA · CATIA V5',t:'Système bielle-manivelle paramétré',d:'Macro VBA sous CATIA V5 qui génère automatiquement le piston, la bielle, le chapeau et le vilebrequin à partir des paramètres saisis dans une boîte de dialogue à onglets, puis les assemble pour 1 à 4 cylindres. Le matériau se choisit pour chaque pièce, et l’assemblage peut être positionné à un angle donné ou animé sur un tour de vilebrequin.',tags:['CATIA V5','VBA','Conception paramétrée','Assemblage','Interface utilisateur'],gal:[['Piston','bm-piston.jpg','Diamètre, hauteur, gorges, axe et matériau du piston'],['Bielle','bm-bielle.jpg','Entraxe, épaisseurs et rayons de la bielle'],['Chapeau','bm-chapeau.jpg','Bossages et vis du chapeau de bielle'],['Vilebrequin','bm-vilebrequin.jpg','Course, tourillons, manetons, bras et plateau'],['Assemblage','bm-dialogue-assemblage.jpg','Nombre de cylindres, positionnement à l’angle et animation']]},
+ {k:'shock',img:'am-modele.jpg',light:1,ref:'PFA 2 · Simulation statique',t:'Amortisseur de moto',d:'Conception sous SolidWorks d’un amortisseur à ressort hélicoïdal, puis étude statique par éléments finis sous SOLIDWORKS Simulation avec une charge de compression axiale. La contrainte maximale reste bien en dessous de la limite d’élasticité : la conception fonctionne en sécurité dans le domaine élastique. Une seconde étude sous Wolfram Mathematica analyse la sensibilité des paramètres, optimise la masse du ressort et prédit sa sécurité grâce à un modèle d’intelligence artificielle.',stats:[['28,24 MPa','contrainte de von Mises maximale'],['0,002 mm','déplacement total maximal'],['97 %','précision du modèle Random Forest']],tags:['SolidWorks','SOLIDWORKS Simulation','Éléments finis','Mathematica','Optimisation','Machine learning'],galT:'Résultats de la simulation',extra:"<section class=\"ana\"><div><h3>Analyse de sensibilité et optimisation</h3><p style=\"margin-top:6px;color:var(--soft)\">Deuxième partie du projet, sous Wolfram Mathematica : passer d’une conception par essais à une recherche automatique du ressort le plus léger, sûr et fabricable.</p></div>\n<div class=\"row\"><div><h4>Modèle analytique du ressort</h4><p>La raideur et la contrainte de cisaillement (corrigée par le facteur de Wahl) dépendent du diamètre du fil d, du diamètre moyen D et du nombre de spires actives n.</p>\n<div class=\"eq\">k(d, D, n) = G·d⁴ / (8·D³·n)</div><div class=\"eq\">τ = K · 8·F·D / (π·d³)</div><div class=\"eq\">K = (4C − 1)/(4C − 4) + 0,615/C, &nbsp; C = D/d</div></div>\n<div><h4>Le diamètre du fil, levier principal</h4><div class=\"big\"><div><strong>+10 %</strong><span>sur le diamètre du fil d</span></div><div><strong>+46,41 %</strong><span>de raideur, car k varie en d⁴ (1,1⁴ = 1,4641)</span></div></div><p style=\"margin-top:10px\">Conséquence : la conception est très sensible aux tolérances de fabrication. Un écart de 0,1 mm sur d peut faire varier les performances de la suspension de 10 à 15 %.</p></div></div>\n<div class=\"row\"><div><h4>Gradients de sensibilité</h4><div class=\"scroll\"><table><thead><tr><th>Paramètre</th><th>Sensibilité</th><th>Effet sur la raideur</th></tr></thead><tbody><tr><td>Diamètre du fil d</td><td>Extrême</td><td>∝ d⁴</td></tr><tr><td>Diamètre moyen D</td><td>Élevée</td><td>∝ 1/D³</td></tr><tr><td>Spires actives n</td><td>Modérée</td><td>∝ 1/n</td></tr></tbody></table></div><p style=\"margin-top:10px;font-size:15px;color:var(--soft)\">Dérivées partielles calculées symboliquement : ∂k/∂D = −3Gd⁴/(8D⁴n) et ∂k/∂n = −Gd⁴/(8D³n²).</p></div>\n<div><h4>Surface de réponse de la raideur</h4><div class=\"surf\"><svg id=\"surf\" role=\"img\" aria-label=\"Surface de réponse de la raideur k en fonction de d et D\"></svg></div><p style=\"margin-top:6px;font-size:14px;color:var(--soft)\">k = 80 000·d⁴ / (8·D³·10), d de 3 à 10 mm, D de 20 à 60 mm. Redessinée d’après le tracé Mathematica.</p></div></div>\n<div class=\"row\"><div><h4>Problème d’optimisation</h4><p>Variables de conception x = [d, n, D]. Objectif : minimiser la masse du ressort.</p><div class=\"eq\">f(x) = ρ·π²·d²·D·n / 4 &nbsp;→&nbsp; minimum</div><ul class=\"cons\"><li><b>Résistance :</b> τ(d, D, n, 3 500 N) / τadm − 1 ≤ 0, avec τadm = 800 MPa. Charge de pointe de 3 500 N, soit un choc d’environ 2,5 G.</li><li><b>Fabrication :</b> indice C = D/d ≥ 4, pour éviter les fissures à l’enroulement.</li><li><b>Stabilité :</b> C ≤ 12, pour éviter le flambement latéral du ressort.</li></ul></div>\n<div><h4>Modèle d’IA de prédiction de sécurité</h4><p>Un jeu de données généré avec SOLIDWORKS Simulation (d, D et n variables, chaque cas classé sûr ou défaillant) a servi à entraîner plusieurs modèles sous Mathematica.</p><div class=\"acc\" style=\"margin-top:12px\"><div class=\"r win\"><span>Random Forest</span><div class=\"b\"><i style=\"width:97%\"></i></div><b>97 %</b></div><div class=\"r\"><span>Réseau de neurones</span><div class=\"b\"><i style=\"width:97%\"></i></div><b>97 %</b></div><div class=\"r\"><span>Naive Bayes</span><div class=\"b\"><i style=\"width:95%\"></i></div><b>95 %</b></div></div><p style=\"margin-top:10px\">Le Random Forest a été retenu : il prédit les défaillances avec une confiance supérieure à 99 %. Il alimente une interface interactive qui évalue en temps réel l’effet de D, d, n et F.</p></div></div></section>",gal:[['Maillage','am-maillage.jpg','Maillage volumique basé sur la courbure, affiné dans les spires du ressort pour capter les concentrations de contraintes et allégé ailleurs pour réduire le temps de calcul.'],['Contraintes','am-contraintes.jpg','Contrainte de von Mises maximale de 28,24 MPa, dans les spires du ressort, là où la courbure et le transfert de charge sont les plus forts. Le reste de l’assemblage est peu sollicité.'],['Déplacements','am-deplacements.jpg','Déplacement total maximal de 0,002 mm, dans la partie où la charge est appliquée ; nul à l’extrémité fixe. La déformation est régulière le long de l’axe : la structure est très rigide.'],['Déformations','am-deformations.jpg','Déformation équivalente très faible, maximale dans les spires sous l’effet de la flexion et de la torsion. Aucune déformation plastique : le comportement reste élastique.']]},
+ {k:'remote',img:'telecommande.jpg',light:1,ref:'Projet surfacique · SolidWorks',t:'Télécommande industrialisable',d:'Conception sous SolidWorks d’une télécommande industrielle à partir du dessin et des dimensions fournis par un client. Le boîtier est modélisé en surfacique pour des formes ergonomiques et préparé pour le moulage par injection. Il est démontable et intègre les boutons, la carte électronique et les piles.',tags:['SolidWorks Surfacing','Design produit','Moulage par injection','Assemblage'],galT:'Captures de la conception',small:1,gal:[["Croquis client", "tc-croquis.jpg", "Cahier des charges : le client a fourni les dimensions et le dessin de son produit, une télécommande, afin de la concevoir sous SolidWorks et de la rendre industrialisable. Dimensions principales : 185 mm de long, 60 mm de large et 40 mm de haut."], ["Feuillure et lèvre", "tc-feuillure.jpg", "Le boîtier doit être démontable. Les fonctions Feuillure et Lèvre de SOLIDWORKS ont été utilisées pour faciliter l’assemblage et le démontage des deux parties."], ["Boutons", "tc-boutons.jpg", "Les emplacements des boutons ont été réalisés par enlèvement de matière, après avoir reproduit leurs contours à partir du dessin fourni par le client."], ["Clavier", "tc-clavier.jpg", "Les boutons de commande de la télécommande, qui viennent se loger dans les emplacements du boîtier supérieur."], ["Piles", "tc-piles.jpg", "L’emplacement des piles a été réalisé par enlèvement de matière, afin de créer un logement adapté à leur positionnement et à leur maintien dans le boîtier."], ["Cache-pile", "tc-cache.jpg", "La forme du cache de la pile a été choisie pour assurer son maintien et garantir un positionnement fixe dans le boîtier."], ["Plots de fixation", "tc-plots.jpg", "Pour fixer la carte électronique à l’intérieur du boîtier, des plots de fixation ont été utilisés : ils assurent son maintien et sa stabilité."], ["Carte électronique", "tc-carte.jpg", "La carte électronique est réalisée par extrusion, puis ses trous de fixation sont créés par enlèvement de matière. Elle est ensuite fixée dans le boîtier sur les plots de fixation."]],extra:"<section class=\"ana\"><div class=\"row\"><div><h4>Forme générale en surfacique</h4><p>Les esquisses du client ont été importées sur les plans de construction, puis l’atelier Surfacique de SOLIDWORKS a permis de créer des surfaces complexes et des formes ergonomiques : extrusion, surface frontière, surface restreinte, symétrie et surface cousue. Le boîtier est ainsi préparé pour une fabrication par moulage par injection.</p></div><div><h4>Résultat final</h4><p>L’assemblage regroupe le boîtier supérieur, le boîtier inférieur, les boutons de commande, la carte électronique et le cache des piles. La conception assure le positionnement des composants et facilite le démontage pour la maintenance.</p></div></div></section>"}
+];
+$('projects').innerHTML=projects.map((p,pi)=>p.img?`<article class="card feat"><div class="photo${p.dark?' dark3d':''}${p.light?' white3d':''}"><img src="${p.img}" alt="Modèle 3D : ${p.t}"></div><div class="body"><span class="ref">${p.ref}</span><h3>${p.t}</h3><p>${p.d}</p>${p.stats?`<div class="stats">${p.stats.map(([v,l])=>`<div><strong>${v}</strong><span>${l}</span></div>`).join('')}</div>`:''}<div class="tags">${p.tags.map(x=>`<span>${x}</span>`).join('')}</div></div>${p.gal?`<div class="gal${p.small?' small':''}" data-p="${pi}"><h3 style="font-size:20px;margin-bottom:10px">${p.galT||'Les boîtes de dialogue'}</h3><div class="tabs" role="tablist">${p.gal.map((g,i)=>`<button type="button" role="tab" id="gt${pi}-${i}" aria-selected="${i===0}" data-i="${i}">${g[0]}</button>`).join('')}</div><figure><img id="gi${pi}" src="${p.gal[0][1]}" alt="Boîte de dialogue ${p.gal[0][0]}"><figcaption id="gc${pi}">${p.gal[0][2]}</figcaption></figure></div>`:''}${p.extra||''}</article>`:`<article class="card"><div class="sheet"><svg viewBox="0 0 200 110" role="img" aria-label="Schéma : ${p.t}">${defs}${draws[p.k]}</svg></div><div class="body"><span class="ref">${p.ref}</span><h3>${p.t}</h3><p>${p.d}</p><div class="tags">${p.tags.map(x=>`<span>${x}</span>`).join('')}</div></div></article>`).join('')+`<div class="more"><div><span class="ref">Portfolio 3D</span><h3>Plus de modèles sur GrabCAD</h3><p>Pièces et assemblages conçus sous SolidWorks et CATIA V5.</p></div><a class="btn main" style="align-self:flex-start" href="https://grabcad.com/yasmine.mzid-2">${icon.grab}Voir sur GrabCAD</a></div>`;
+
+document.querySelectorAll('.gal').forEach(g=>{const p=projects[+g.dataset.p];const bs=[...g.querySelectorAll('[role=tab]')];const sel=i=>{bs.forEach((b,j)=>b.setAttribute('aria-selected',j===i));const im=g.querySelector('img');im.src=p.gal[i][1];im.alt='Boîte de dialogue '+p.gal[i][0];g.querySelector('figcaption').textContent=p.gal[i][2]};bs.forEach((b,i)=>{b.addEventListener('click',()=>sel(i));b.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=(i+(e.key==='ArrowRight'?1:bs.length-1))%bs.length;sel(n);bs[n].focus()}})})});
+{const sv=document.getElementById('surf');if(sv){const draw=()=>{const W=sv.clientWidth,H=sv.clientHeight;if(!W)return;const N=14,dk=(d,D)=>80000*d**4/(8*D**3*10);let mx=0;const pts=[];for(let i=0;i<=N;i++){pts[i]=[];for(let j=0;j<=N;j++){const d=3+7*i/N,D=20+40*j/N,k=dk(d,D);mx=Math.max(mx,k);pts[i][j]=[i/N,j/N,k]}}const cap=300;const sc=Math.min(W*0.42,H*0.55);const ox=W*0.5,oy=H*0.56;const P=(u,v,k)=>[ox+(u-v)*sc*0.9,oy+(u+v)*sc*0.32-Math.min(k,cap)/cap*sc*0.75];const col=k=>{const t=Math.min(k,cap)/cap;return `hsl(${220-200*t} 70% ${55-10*t}%)`};let q='';for(let s2=2*N-2;s2>=0;s2--)for(let i=0;i<N;i++){const j=s2-i;if(j<0||j>=N)continue;const a=pts[i][j],b=pts[i+1][j],c=pts[i+1][j+1],e=pts[i][j+1];const kk=(a[2]+b[2]+c[2]+e[2])/4;q+=`<path d="M${[a,b,c,e].map(p=>P(...p).map(x=>x.toFixed(1)).join(' ')).join('L')}Z" fill="${col(kk)}" stroke="var(--panel)" stroke-width=".6"/>`}const A=P(0,1,0),B=P(1,1,0),C=P(1,0,0),Z=P(0,0,0);const t1=P(0.5,1.12,0),t2=P(1.12,0.5,0);sv.innerHTML=`<path d="M${Z.join(' ')}L${C.join(' ')}L${B.join(' ')}L${A.join(' ')}Z" fill="none" stroke="var(--edge)"/>${q}<text x="10" y="${H-30}">Axe d : 3 → 10 mm (fil)</text><text x="${W-10}" y="${H-10}" text-anchor="end">Axe D : 60 → 20 mm (spire)</text><text x="12" y="22">Raideur k (N/mm), plafonnée à 300</text>`};const ro2=new ResizeObserver(draw);ro2.observe(sv)}}
+
+const jobs=[
+ {t:'SMP',r:'Stagiaire technicien',w:'Juin – Juillet 2026',pts:['Réalisé le layout de l’entreprise sous AutoCAD (implantation des postes et des équipements).','Conçu une pièce mécanique sous TopSolid et suivi sa fabrication.','Élaboré l’AMDEC et le plan de surveillance (analyse des défaillances, contrôles associés).']},
+ {t:'Tunisavia',r:'Stage ouvrier',w:'Juillet 2025',pts:['Suivi les opérations de maintenance aéronautique (inspections, entretien préventif et correctif).','Analysé les procédures de contrôle et de sécurité (traçabilité, check-lists, documentation).','Étudié les outillages de démontage, de contrôle et de remontage des pièces.']}
+];
+$('jobs').innerHTML=jobs.map(j=>`<div class="job"><h3>${j.t}</h3><div class="meta"><span>${j.r}</span><span>${j.w}</span></div><ul class="pts">${j.pts.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+
+$('soft').innerHTML=['SolidWorks','CATIA V5','Siemens NX','TopSolid','AutoCAD','SolidCAM','CNC CAD','ANSYS','Wolfram Mathematica'].map(s=>`<span>${s}</span>`).join('');
+
+const badge='<svg viewBox="0 0 34 34"><circle cx="17" cy="14" r="11" fill="none" stroke="var(--red)" stroke-width="2"/><path d="M11 23l-3 9 5-2 4 3 0-8M23 23l3 9-5-2-4 3" fill="none" stroke="var(--red)" stroke-width="2" stroke-linejoin="round"/><path d="M12 14l3.5 3.5L22 11" fill="none" stroke="var(--ink)" stroke-width="2"/></svg>';
+const certs=[['CSWA','SolidWorks Associate'],['CSWP','SolidWorks Professional'],['Weldments','SolidWorks Professional'],['Surfacing','SolidWorks Professional'],['Simulation','SolidWorks Associate'],['Sheet Metal','SolidWorks'],['CATIA V5','Udemy, débutant à avancé']];
+$('certs').innerHTML=certs.map(([b,s])=>`<div class="cert">${badge}<div><b>${b}</b><small>${s}</small></div></div>`).join('');
+
+
+}
+</script>
+</body>
+</html>
